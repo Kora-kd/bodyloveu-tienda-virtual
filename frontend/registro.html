@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Registro | Bodyloveu</title><link rel="stylesheet" href="./css/styles.css"></head>
+<body>
+<header class="topbar"><a class="brand" href="./index.html"><span class="brand-mark">B</span><span>Bodyloveu</span></a><nav class="nav-links"><a href="./index.html">Inicio</a><a href="./login.html">Ingresar</a></nav></header>
+<main class="auth-layout"><section class="auth-art"><div>Crea tu<br>perfil</div></section><section class="auth-panel">
+<form class="form-card" id="registro-form"><h1>Registro de cliente</h1><div class="form">
+<label>Nombres<input class="field" name="nombres" required></label><label>Apellidos<input class="field" name="apellidos" required></label>
+<label>Documento<input class="field" name="documento" required></label><label>Correo<input class="field" name="correo" type="email" required></label>
+<label>Contraseña<input class="field" name="password" type="password" minlength="10" required></label>
+<label>Estado<select class="field" id="estado" required></select></label><label>Municipio<select class="field" id="municipio" required></select></label>
+<label>Ciudad<select class="field" id="ciudad"></select></label><label>Parroquia<select class="field" id="parroquia"></select></label>
+<button class="button rose" type="submit">Crear cuenta</button></div></form></section></main>
+<script src="./js/api.js"></script><script src="./js/app.js"></script>
+<script>
+const estado=document.querySelector("#estado"),municipio=document.querySelector("#municipio"),ciudad=document.querySelector("#ciudad"),parroquia=document.querySelector("#parroquia");
+async function cargar(path,select,primera="Seleccione una opción"){const items=await API.get(path);select.innerHTML=`<option value="">${primera}</option>`+items.map(x=>`<option value="${x.id}">${x.nombre}</option>`).join("")}
+cargar("/api/territorio/estados",estado,"Seleccione un estado");
+estado.addEventListener("change",()=>{municipio.innerHTML='<option value="">Seleccione un municipio</option>';ciudad.innerHTML="";parroquia.innerHTML="";if(estado.value)cargar(`/api/territorio/municipios/${estado.value}`,municipio,"Seleccione un municipio")});
+municipio.addEventListener("change",()=>{if(municipio.value){cargar(`/api/territorio/ciudades/${municipio.value}`,ciudad,"Seleccione una ciudad");cargar(`/api/territorio/parroquias/${municipio.value}`,parroquia,"Seleccione una parroquia")}});
+document.querySelector("#registro-form").addEventListener("submit",e=>{e.preventDefault();showToast("Registro preparado para activación desde el servidor")});
+</script></body></html>

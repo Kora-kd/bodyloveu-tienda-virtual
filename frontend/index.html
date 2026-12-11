@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bodyloveu | Vestidos de fábrica en Barquisimeto</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html"><span class="brand-mark">b</span><span>bodyloveu</span></a>
+    <nav class="nav-links">
+      <a class="active" href="./index.html">Catálogo</a>
+      <a href="./carrito.html">Carrito (<span data-cart-count>0</span>)</a>
+      <a href="./login.html">Iniciar sesión</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero compact-hero">
+      <div>
+        <span class="eyebrow">Fábrica de vestidos · Barquisimeto</span>
+        <h1>Vestidos que abrazan tu cuerpo.</h1>
+        <p>Talla Única bajo pedido, colores disponibles y atención cálida desde nuestra fábrica venezolana.</p>
+      </div>
+      <div class="rate-panel">
+        <span>Tasa oficial BCV</span>
+        <strong id="tasa-bcv">1 USD = 36,50 Bs</strong>
+        <button class="button secondary" id="toggle-moneda" type="button" data-moneda="ambos">Ver en USD</button>
+      </div>
+    </section>
+
+    <section id="catalogo" class="catalogo-seccion">
+      <div class="section-title">
+        <div><span class="eyebrow">Catálogo 2026</span><h2>Nuestra colección</h2></div>
+      </div>
+
+      <div class="barra-catalogo">
+        <input class="search" id="busqueda" type="search" placeholder="Buscar por nombre, código o descripción" aria-label="Buscar vestido">
+        <select class="field" id="orden-precio" aria-label="Ordenar por precio">
+          <option value="ninguno">Orden recomendado</option>
+          <option value="menor">Precio menor a mayor</option>
+          <option value="mayor">Precio mayor a menor</option>
+        </select>
+        <select class="field" id="disponibilidad" aria-label="Filtrar disponibilidad">
+          <option value="todos">Todos</option>
+          <option value="disponibles">Disponibles en stock</option>
+        </select>
+      </div>
+      <div class="filtros-color" id="filtros-color" aria-label="Filtrar por color"></div>
+      <div class="grid" id="catalogo-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/catalogoData.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

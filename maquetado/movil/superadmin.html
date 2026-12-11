@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Superadministrador | Bodyloveu</title>
+  <link rel="stylesheet" href="./maquetado-movil.css">
+</head>
+<body>
+  <header class="app-header">
+    <a class="marca" href="./index.html"><span class="marca-icono">b</span><span>bodyloveu</span></a>
+    <span class="avatar">SA</span>
+  </header>
+  <main class="contenido">
+    <span class="eyebrow">Superadministrador · Nivel 100</span>
+    <h1 class="titulo-pagina">Control general</h1>
+    <div class="pestanas">
+      <button class="pestana activa" type="button" data-panel="usuarios">Usuarios</button>
+      <button class="pestana" type="button" data-panel="bitacora">Bitácora</button>
+    </div>
+
+    <section id="panel-usuarios">
+      <div class="fila-titulo" style="margin-bottom:9px"><h2 style="font-size:1rem">Usuarios y roles</h2><button class="boton boton-pequeno rosa" type="button">Nuevo</button></div>
+      <div class="lista-pedidos">
+        <article class="pedido"><div><strong>Ana Rodríguez</strong><small>Cliente · V-14567890</small></div><span class="estado verificado">Nivel 10</span></article>
+        <article class="pedido"><div><strong>Soledad Pérez</strong><small>Asesora de Ventas</small></div><span class="estado proceso">Nivel 50</span></article>
+        <article class="pedido"><div><strong>Mariana Lugo</strong><small>Administradora</small></div><span class="estado">Nivel 80</span></article>
+      </div>
+      <section class="tarjeta tarjeta-padded" style="margin-top:12px">
+        <h2 style="margin:0 0 8px;font-size:1rem">Asignar rol</h2>
+        <div class="campo"><label>Usuario</label><select><option>Ana Rodríguez</option><option>Soledad Pérez</option></select></div>
+        <div class="campo"><label>Rol</label><select><option>Cliente · 10</option><option>Asesora · 50</option><option>Administradora · 80</option><option>Superadministrador · 100</option></select></div>
+        <button class="boton completo" type="button" id="guardar-rol">Guardar jerarquía</button>
+      </section>
+    </section>
+
+    <section id="panel-bitacora" class="oculto">
+      <div class="tarjeta tarjeta-padded">
+        <h2 style="margin:0 0 8px;font-size:1rem">Filtros de auditoría</h2>
+        <div class="auditoria-filtros">
+          <div class="campo"><label>Usuario</label><input id="filtro-usuario" placeholder="Nombre"></div>
+          <div class="campo"><label>Tipo</label><select id="filtro-evento"><option value="">Todos</option><option>LOGIN</option><option>LOGOUT</option><option>EXPIRACIÓN</option><option>CREAR</option><option>EDITAR</option></select></div>
+          <div class="campo"><label>Desde</label><input type="date" value="2026-12-11"></div>
+          <div class="campo"><label>Rol</label><select><option value="">Todos</option><option>Cliente</option><option>Asesora</option><option>Administradora</option><option>Superadministrador</option></select></div>
+        </div>
+      </div>
+      <div class="tarjeta" style="margin-top:12px;padding:0 12px" id="eventos">
+        <article class="evento" data-tipo="LOGIN" data-usuario="mariana lugo"><span class="evento-hora">09:42<br>11 dic</span><div><strong>LOGIN · Mariana Lugo</strong><small>Administradora · IP 190.77.13.42</small></div></article>
+        <article class="evento" data-tipo="EDITAR" data-usuario="mariana lugo"><span class="evento-hora">09:50<br>11 dic</span><div><strong>EDITAR · Stock Vestido 001</strong><small>Administradora · IP 190.77.13.42</small></div></article>
+        <article class="evento" data-tipo="EXPIRACIÓN" data-usuario="ana rodriguez"><span class="evento-hora">08:15<br>11 dic</span><div><strong>EXPIRACIÓN · Ana Rodríguez</strong><small>Cliente · IP 186.88.22.10</small></div></article>
+        <article class="evento" data-tipo="LOGOUT" data-usuario="soledad perez"><span class="evento-hora">18:03<br>10 dic</span><div><strong>LOGOUT · Soledad Pérez</strong><small>Asesora · IP 190.204.6.18</small></div></article>
+      </div>
+    </section>
+  </main>
+  <nav class="barra-inferior">
+    <a class="activo" href="./superadmin.html"><span class="icono">★</span><span>Roles</span></a>
+    <a href="#panel-bitacora"><span class="icono">▥</span><span>Bitácora</span></a>
+    <a href="./administradora.html"><span class="icono">◇</span><span>Gestión</span></a>
+    <a href="./index.html"><span class="icono">⌂</span><span>Inicio</span></a>
+  </nav>
+  <script>
+    document.querySelectorAll(".pestana").forEach(boton=>boton.addEventListener("click",()=>{
+      document.querySelectorAll(".pestana").forEach(item=>item.classList.remove("activa"));
+      boton.classList.add("activa");
+      document.querySelector("#panel-usuarios").classList.toggle("oculto",boton.dataset.panel!=="usuarios");
+      document.querySelector("#panel-bitacora").classList.toggle("oculto",boton.dataset.panel!=="bitacora");
+    }));
+    document.querySelector("#guardar-rol").addEventListener("click",()=>alert("Jerarquía de usuario actualizada."));
+    function filtrar(){
+      const usuario=document.querySelector("#filtro-usuario").value.toLowerCase();
+      const tipo=document.querySelector("#filtro-evento").value;
+      document.querySelectorAll(".evento").forEach(evento=>{
+        evento.classList.toggle("oculto",Boolean(usuario&&!evento.dataset.usuario.includes(usuario))||Boolean(tipo&&evento.dataset.tipo!==tipo));
+      });
+    }
+    document.querySelector("#filtro-usuario").addEventListener("input",filtrar);
+    document.querySelector("#filtro-evento").addEventListener("change",filtrar);
+  </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ingresar | Bodyloveu</title><link rel="stylesheet" href="./css/styles.css"></head>
+<body>
+  <header class="topbar"><a class="brand" href="./index.html"><span class="brand-mark">B</span><span>Bodyloveu</span></a><nav class="nav-links"><a href="./index.html">Inicio</a><a href="./registro.html">Registrarme</a></nav></header>
+  <main class="auth-layout"><section class="auth-art"><div>Bienvenida<br>a tu espacio</div></section>
+    <section class="auth-panel"><form class="form-card" id="login-form"><h1>Iniciar sesión</h1>
+      <div class="form"><label>Correo o documento<input class="field" name="identificador" required autocomplete="username"></label><label>Contraseña<input class="field" name="password" type="password" required autocomplete="current-password"></label><button class="button rose" type="submit">Ingresar</button><a class="muted" href="./registro.html">¿Aún no tienes cuenta? Regístrate</a></div>
+    </form></section>
+  </main>
+  <script src="./js/api.js"></script><script src="./js/app.js"></script>
+  <script>
+    document.querySelector("#login-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const form = new FormData(event.currentTarget);
+      try {
+        const data = await API.post("/api/auth/login", Object.fromEntries(form));
+        showToast("Ingreso correcto");
+        location.href = data.usuario.rol === "cliente" ? "./index.html" : data.usuario.rol === "asesora" ? "./asesora.html" : data.usuario.rol === "administradora" ? "./administradora.html" : "./super-administrador.html";
+      } catch (error) { showToast(error.message); }
+    });
+  </script>
+</body>
+</html>

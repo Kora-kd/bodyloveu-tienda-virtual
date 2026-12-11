@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Administradora | Bodyloveu</title>
+  <link rel="stylesheet" href="./maquetado-movil.css">
+</head>
+<body>
+  <header class="app-header">
+    <a class="marca" href="./index.html"><span class="marca-icono">b</span><span>bodyloveu</span></a>
+    <span class="avatar">AD</span>
+  </header>
+  <main class="contenido">
+    <span class="eyebrow">Administradora · Nivel 80</span>
+    <h1 class="titulo-pagina">Gestión operativa</h1>
+
+    <section class="tabla-resumen">
+      <article class="dato"><small>Ventas del mes</small><strong>$ 1.845,00</strong></article>
+      <article class="dato"><small>Pedidos activos</small><strong>18</strong></article>
+      <article class="dato"><small>Stock crítico</small><strong>5 variantes</strong></article>
+      <article class="dato"><small>Notas emitidas</small><strong>42</strong></article>
+    </section>
+
+    <section class="tarjeta tarjeta-padded">
+      <div class="fila-titulo"><h2 style="font-size:1rem">Stock por Prenda + Color</h2><span class="estado proceso">Editable</span></div>
+      <div class="stock-lista">
+        <div class="stock-item"><span class="stock-color" style="background:#650404"></span><div><strong>Vestido 001</strong><small>Vinotinto · Disponible</small></div><input type="number" value="5" min="0" aria-label="Stock Vestido 001 Vinotinto"></div>
+        <div class="stock-item"><span class="stock-color" style="background:#371515"></span><div><strong>Vestido 001</strong><small>Marrón · Bajo confección</small></div><input type="number" value="0" min="0" aria-label="Stock Vestido 001 Marrón"></div>
+        <div class="stock-item"><span class="stock-color" style="background:#03341C"></span><div><strong>Vestido 006</strong><small>Verde militar</small></div><input type="number" value="2" min="0" aria-label="Stock Vestido 006 Verde militar"></div>
+      </div>
+      <button class="boton completo rosa" type="button" id="guardar-stock" style="margin-top:12px">Guardar stock</button>
+    </section>
+
+    <section class="tarjeta tarjeta-padded" style="margin-top:12px">
+      <h2 style="margin:0 0 8px;font-size:1rem">Mínimo mayorista por prenda</h2>
+      <div class="campo"><label for="prenda-mayor">Prenda</label><select id="prenda-mayor"><option>Vestido 001</option><option>Vestido 002</option><option>Vestido 006</option></select></div>
+      <div class="campo"><label for="minimo-n">Unidades mínimas N</label><input id="minimo-n" type="number" min="2" value="6"></div>
+      <button class="boton completo" type="button" id="guardar-n">Actualizar mínimo</button>
+    </section>
+
+    <section class="tarjeta tarjeta-padded" style="margin-top:12px">
+      <h2 style="margin:0 0 8px;font-size:1rem">Tasa oficial BCV</h2>
+      <div class="linea-resumen"><span>Última actualización</span><small>11/12/2026 · 09:30</small></div>
+      <div class="campo"><label for="nueva-tasa">1 USD equivale a</label><input id="nueva-tasa" inputmode="decimal" value="36,50"></div>
+      <button class="boton completo secundario" type="button" id="guardar-tasa">Actualizar tasa BCV</button>
+    </section>
+  </main>
+  <nav class="barra-inferior">
+    <a class="activo" href="./administradora.html"><span class="icono">◇</span><span>Stock</span></a>
+    <a href="#prenda-mayor"><span class="icono">6</span><span>Mayor</span></a>
+    <a href="#nueva-tasa"><span class="icono">$</span><span>BCV</span></a>
+    <a href="./index.html"><span class="icono">⌂</span><span>Inicio</span></a>
+  </nav>
+  <script>
+    document.querySelector("#guardar-stock").addEventListener("click",()=>alert("Stock por Prenda + Color actualizado."));
+    document.querySelector("#guardar-n").addEventListener("click",()=>alert(`Mínimo mayorista actualizado a ${document.querySelector("#minimo-n").value} unidades.`));
+    document.querySelector("#guardar-tasa").addEventListener("click",()=>alert(`Tasa BCV registrada: ${document.querySelector("#nueva-tasa").value} Bs por USD.`));
+  </script>
+</body>
+</html>

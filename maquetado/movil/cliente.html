@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cliente | Bodyloveu</title>
+  <link rel="stylesheet" href="./maquetado-movil.css">
+</head>
+<body>
+  <header class="app-header">
+    <a class="marca" href="./index.html"><span class="marca-icono">b</span><span>bodyloveu</span></a>
+    <div class="encabezado-derecho"><a class="icono-boton" href="./cliente.html" aria-label="Carrito">♡</a><span class="avatar">A</span></div>
+  </header>
+  <main class="contenido">
+    <span class="eyebrow">Cliente · Nivel 10</span>
+    <h1 class="titulo-pagina">Catálogo</h1>
+    <section class="tarjeta tarjeta-padded">
+      <div class="linea-resumen"><span>Tasa BCV oficial</span><strong id="tasa">1 USD = 36,50 Bs</strong></div>
+      <div class="metodo-pago" style="margin:8px 0 0">
+        <button type="button" class="activo" data-moneda="ambos">USD + Bs</button>
+        <button type="button" data-moneda="usd">Solo USD</button>
+      </div>
+    </section>
+
+    <section class="busqueda-filtros" style="margin-top:12px">
+      <input id="busqueda" type="search" placeholder="Buscar Vestido 001..." aria-label="Buscar vestido">
+      <div class="chips" id="chips-color">
+        <button class="chip activo" type="button" data-filtro="todos">Todos</button>
+        <button class="chip" type="button" data-filtro="negro">● Negro</button>
+        <button class="chip" type="button" data-filtro="vinotinto">● Vinotinto</button>
+        <button class="chip" type="button" data-filtro="blanco">● Blanco</button>
+        <button class="chip" type="button" data-filtro="azul">● Azul rey</button>
+      </div>
+    </section>
+
+    <section class="productos" id="productos">
+      <article class="tarjeta producto" data-nombre="vestido 001 maxi nudo" data-color="negro vinotinto rojo blanco verde azul marron beige">
+        <div class="visual-producto"><strong>Vestido<br>001</strong><div class="silueta" style="--color:#650404"></div></div>
+        <div class="cuerpo-producto"><span class="etiqueta-talla">Talla Única</span><h3>Vestido 001</h3><p class="descripcion-corta">Maxi sin mangas con nudo frontal.</p>
+          <div class="fila-swatches"><button class="swatch activo" style="background:#650404" title="Vinotinto" data-prenda="Vestido 001" data-color="Vinotinto" data-agotado="no"></button><button class="swatch" style="background:#000" title="Negro" data-prenda="Vestido 001" data-color="Negro" data-agotado="no"></button><button class="swatch" style="background:#371515" title="Marrón" data-prenda="Vestido 001" data-color="Marrón" data-agotado="si"></button></div>
+          <span class="estado-color">Vinotinto · Disponible</span><span class="precio-detal">15,00 USD</span><small class="precio-mayor">11,50 USD desde 6 piezas · <span>547,50 Bs</span></small>
+          <button class="boton completo boton-pequeno agregar" type="button" style="margin-top:8px" data-nombre="Vestido 001" data-precio="15" data-mayor="11.5">Agregar</button>
+        </div>
+      </article>
+      <article class="tarjeta producto" data-nombre="vestido 006 maxi cuello nudo" data-color="negro vinotinto verde">
+        <div class="visual-producto"><strong>Vestido<br>006</strong><div class="silueta" style="--color:#650404"></div></div>
+        <div class="cuerpo-producto"><span class="etiqueta-talla">Talla Única</span><h3>Vestido 006</h3><p class="descripcion-corta">Maxi cuello alto con nudo.</p>
+          <div class="fila-swatches"><button class="swatch activo" style="background:#650404" title="Vinotinto" data-prenda="Vestido 006" data-color="Vinotinto" data-agotado="no"></button><button class="swatch" style="background:#03341C" title="Verde militar" data-prenda="Vestido 006" data-color="Verde militar" data-agotado="no"></button></div>
+          <span class="estado-color">Vinotinto · Disponible</span><span class="precio-detal">15,00 USD</span><small class="precio-mayor">11,50 USD desde 6 piezas · <span>419,75 Bs</span></small>
+          <button class="boton completo boton-pequeno agregar" type="button" style="margin-top:8px" data-nombre="Vestido 006" data-precio="15" data-mayor="11.5">Agregar</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="tarjeta tarjeta-padded" style="margin-top:12px">
+      <div class="fila-titulo"><h3>Mi selección</h3><span class="estado verificado" id="contador-carrito">0 prendas</span></div>
+      <div id="carrito-lista" class="carrito-item"></div>
+      <div class="linea-resumen"><span>Subtotal mayorista</span><strong id="subtotal">0,00 USD</strong></div>
+      <div class="linea-resumen"><small id="mayor-msg">Agrega más piezas del mismo modelo para activar el mayor.</small></div>
+      <div class="linea-resumen total"><span>Total en Bs</span><strong id="total-bs">0,00 Bs</strong></div>
+
+      <div class="metodo-pago" id="metodos">
+        <button class="activo" type="button" data-metodo="movil">Pago Móvil</button>
+        <button type="button" data-metodo="binance">Binance Pay</button>
+      </div>
+      <div id="form-movil">
+        <div class="campo"><label>Banco</label><select><option>0102 - Banco de Venezuela</option><option>0172 - Bancamiga</option></select></div>
+        <div class="campo"><label>Teléfono</label><input inputmode="tel" placeholder="0412-1234567"></div>
+        <div class="campo"><label>Fecha y referencia</label><input placeholder="11/12/2026 · últimos 4: 1234"></div>
+        <div class="campo"><label>Monto pagado en Bs</label><input inputmode="decimal" placeholder="547,50"></div>
+      </div>
+      <div id="form-binance" class="oculto">
+        <div class="campo"><label>Binance ID</label><input value="cralo" readonly></div>
+        <div class="campo"><label>Correo Binance</label><input value="crealos" readonly></div>
+        <div class="campo"><label>Referencia</label><input placeholder="Referencia Binance"></div>
+      </div>
+      <button class="boton completo rosa" type="button" id="reportar-pago">Reportar pago</button>
+    </section>
+  </main>
+  <nav class="barra-inferior"><a class="activo" href="./cliente.html"><span class="icono">♡</span><span>Catálogo</span></a><a href="#productos"><span class="icono">⌕</span><span>Buscar</span></a><a href="#carrito-lista"><span class="icono">▢</span><span>Carrito</span></a><a href="./login-registro.html"><span class="icono">○</span><span>Cuenta</span></a></nav>
+
+  <script>
+    const tasa = 36.5;
+    let cantidad = 0;
+    let modelo = "";
+    function actualizar() {
+      document.querySelector("#contador-carrito").textContent = `${cantidad} prendas`;
+      const precio = cantidad >= 6 ? 11.5 : 15;
+      document.querySelector("#subtotal").textContent = `${(cantidad * precio).toFixed(2)} USD`;
+      document.querySelector("#total-bs").textContent = `${(cantidad * precio * tasa).toLocaleString("es-VE",{minimumFractionDigits:2})} Bs`;
+      document.querySelector("#mayor-msg").textContent = cantidad >= 6 ? "Precio al mayor aplicado a todas las unidades del mismo modelo." : `Faltan ${Math.max(0,6-cantidad)} unidades del mismo modelo para activar el mayor.`;
+    }
+    document.querySelectorAll(".agregar").forEach(boton => boton.addEventListener("click", () => {
+      cantidad += 1; modelo = boton.dataset.nombre;
+      document.querySelector("#carrito-lista").innerHTML = `<div style="width:100%"><strong>${modelo}</strong><small> · Talla Única</small></div><strong>${cantidad} ×</strong>`;
+      actualizar();
+    }));
+    document.querySelectorAll(".swatch").forEach(swatch => swatch.addEventListener("click", () => {
+      swatch.parentElement.querySelectorAll(".swatch").forEach(item => item.classList.remove("activo"));
+      swatch.classList.add("activo");
+      const estado = swatch.parentElement.nextElementSibling;
+      estado.textContent = `${swatch.dataset.color} · ${swatch.dataset.agotado==="si"?"Agotado / Bajo confección":"Disponible"}`;
+      estado.className = `estado-color${swatch.dataset.agotado==="si"?" agotado":""}`;
+    }));
+    document.querySelector("#busqueda").addEventListener("input", evento => {
+      const texto=evento.target.value.toLowerCase();
+      document.querySelectorAll(".producto").forEach(card=>card.classList.toggle("oculto",!card.dataset.nombre.includes(texto)));
+    });
+    document.querySelectorAll("#chips-color .chip").forEach(chip=>chip.addEventListener("click",()=>{
+      document.querySelectorAll("#chips-color .chip").forEach(item=>item.classList.remove("activo"));
+      chip.classList.add("activo");
+      document.querySelectorAll(".producto").forEach(card=>card.classList.toggle("oculto",chip.dataset.filtro!=="todos"&&!card.dataset.color.includes(chip.dataset.filtro)));
+    }));
+    document.querySelectorAll("#metodos button").forEach(boton=>boton.addEventListener("click",()=>{
+      document.querySelectorAll("#metodos button").forEach(item=>item.classList.remove("activo"));
+      boton.classList.add("activo");
+      document.querySelector("#form-movil").classList.toggle("oculto",boton.dataset.metodo!=="movil");
+      document.querySelector("#form-binance").classList.toggle("oculto",boton.dataset.metodo!=="binance");
+    }));
+  </script>
+</body>
+</html>
