@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Carrito | Bodyloveu</title><link rel="stylesheet" href="./css/styles.css"></head>
+<body>
+<header class="topbar"><a class="brand" href="./index.html"><span class="brand-mark">b</span><span>bodyloveu</span></a><nav class="nav-links"><a href="./index.html">Catálogo</a><a class="active" href="./carrito.html">Carrito (<span data-cart-count>0</span>)</a><a href="./login.html">Iniciar sesión</a></nav></header>
+<main class="container"><div class="page-head"><div><span class="eyebrow">Tu selección</span><h1>Carrito</h1></div><a class="button secondary" href="./index.html">Seguir comprando</a></div>
+<div class="layout"><section class="panel"><div class="panel-head"><strong>Prendas</strong><button class="muted" id="vaciar" style="border:0;background:none">Vaciar</button></div><div id="cart-items"></div></section>
+<aside class="panel"><div class="summary"><h3>Resumen</h3><div class="summary-row"><span>Subtotal</span><strong id="subtotal">$ 0,00</strong></div><div class="summary-row"><span>Conversión BCV</span><strong id="conversion">El servidor calculará</strong></div><div class="summary-row total"><span>Total</span><strong id="total">$ 0,00</strong></div><button class="button rose" id="pagar">Solicitar pago</button></div></aside></div></main>
+<script src="./js/api.js"></script><script src="./js/app.js"></script><script>
+function renderCart(){
+ const items=getCart(),container=document.querySelector("#cart-items");
+ container.innerHTML=items.length?items.map((x,i)=>{
+  const cantidadModelo=items.filter(e=>e.id_prenda===x.id_prenda).reduce((s,e)=>s+e.quantity,0);
+  const mayor=cantidadModelo>=Number(x.minimoMayor||6);
+  const unitario=mayor?Number(x.precioMayorUsd):Number(x.precioUnitarioUsd);
+  return `<div class="cart-item"><div class="cart-thumb">b</div><div><strong>${x.name}</strong><div class="muted">${x.color} · Talla Única</div><small>${mayor?"Precio al mayor aplicado":"Falta "+Math.max(0,x.minimoMayor-cantidadModelo)+" unidad(es) para mayor"}</small></div><div class="qty"><button data-minus="${i}">−</button><strong>${x.quantity}</strong><button data-plus="${i}">+</button></div><strong>$ ${ (unitario*x.quantity).toFixed(2) }</strong></div>`;
+ }).join(""):'<div class="cart-item">Tu carrito está vacío</div>';
+ const subtotal=items.reduce((sum,x)=>{const cantidadModelo=items.filter(e=>e.id_prenda===x.id_prenda).reduce((s,e)=>s+e.quantity,0);const unit=cantidadModelo>=Number(x.minimoMayor||6)?Number(x.precioMayorUsd):Number(x.precioUnitarioUsd);return sum+unit*x.quantity},0);
+ document.querySelector("#subtotal").textContent=`$ ${subtotal.toFixed(2)} USD`;
+ document.querySelector("#total").textContent=`$ ${subtotal.toFixed(2)} USD`;
+ document.querySelector("#conversion").textContent=`Bs ${(subtotal*36.5).toLocaleString("es-VE",{minimumFractionDigits:2})}`;
+ updateCartCount();
+}
+document.addEventListener("click",e=>{if(e.target.dataset.plus!==undefined||e.target.dataset.minus!==undefined){const i=Number(e.target.dataset.plus!==undefined?e.target.dataset.plus:e.target.dataset.minus),cart=getCart();if(e.target.dataset.plus!==undefined)cart[i].quantity++;else cart[i].quantity--;if(cart[i].quantity<=0)cart.splice(i,1);saveCart(cart);renderCart()}});
+document.querySelector("#vaciar").addEventListener("click",()=>{saveCart([]);renderCart()});document.querySelector("#pagar").addEventListener("click",()=>showToast("El monto final y el precio mayorista serán validados por el servidor"));renderCart();
+</script></body></html>

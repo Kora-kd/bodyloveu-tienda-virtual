@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Acceso | Bodyloveu</title>
+  <link rel="stylesheet" href="./maquetado-movil.css">
+</head>
+<body>
+  <header class="app-header">
+    <a class="marca" href="./index.html"><span class="marca-icono">b</span><span>bodyloveu</span></a>
+    <a class="icono-boton" href="./index.html" aria-label="Volver al menú">‹</a>
+  </header>
+  <main class="contenido">
+    <span class="eyebrow">Acceso seguro</span>
+    <h1 class="titulo-pagina">Bienvenida</h1>
+    <div class="pestanas" role="tablist">
+      <button class="pestana activa" type="button" data-tab="login">Iniciar sesión</button>
+      <button class="pestana" type="button" data-tab="registro">Registrarme</button>
+    </div>
+
+    <section id="panel-login" class="tarjeta tarjeta-padded">
+      <form id="form-login">
+        <div class="campo"><label for="usuario">Cédula o correo</label><input id="usuario" type="text" autocomplete="username" placeholder="V-12345678" required></div>
+        <div class="campo"><label for="clave">Contraseña</label><input id="clave" type="password" autocomplete="current-password" placeholder="********" required></div>
+        <div id="alerta-login" class="alerta oculto">La cuenta se bloqueará durante 15 minutos al alcanzar cinco intentos fallidos.</div>
+        <button class="boton completo" type="submit" style="margin-top:12px">Ingresar</button>
+      </form>
+    </section>
+
+    <section id="panel-registro" class="tarjeta tarjeta-padded oculto">
+      <form>
+        <div class="campo"><label>Nombres</label><input type="text" autocomplete="given-name"></div>
+        <div class="campo"><label>Apellidos</label><input type="text" autocomplete="family-name"></div>
+        <div class="campo"><label>Cédula o documento</label><input type="text" placeholder="V-12345678"></div>
+        <div class="campo"><label>Correo electrónico</label><input type="email" autocomplete="email"></div>
+        <div class="campo"><label>Contraseña</label><input type="password" autocomplete="new-password"></div>
+        <div class="campo"><label for="estado">Estado</label><select id="estado"><option value="">Seleccione estado</option><option value="lara">Lara</option><option value="zulia">Zulia</option><option value="miranda">Miranda</option></select></div>
+        <div class="campo"><label for="municipio">Municipio</label><select id="municipio" disabled><option value="">Seleccione municipio</option></select></div>
+        <div class="campo"><label for="parroquia">Parroquia</label><select id="parroquia" disabled><option value="">Seleccione parroquia</option></select></div>
+        <div class="campo"><label for="ciudad">Ciudad</label><select id="ciudad" disabled><option value="">Seleccione ciudad</option></select></div>
+        <button class="boton completo rosa" type="submit" style="margin-top:14px">Crear cuenta</button>
+      </form>
+    </section>
+  </main>
+  <script>
+    const territorios = {
+      lara: { municipios: {
+        iribarren: { nombre:"Iribarren", parroquias:["Catedral","Concepción","El Cují","Juan de Villegas","Santa Rosa","Tamaca","Unión"], ciudades:["Barquisimeto","Cabudare"] },
+        palavecino: { nombre:"Palavecino", parroquias:["Cabudare","Agua Viva"], ciudades:["Cabudare"] }
+      }},
+      zulia: { municipios: { maracaibo:{nombre:"Maracaibo",parroquias:["Cecilio Acosta","Coquivacoa","Juana de Ávila","Raúl Leoni"],ciudades:["Maracaibo"]}}},
+      miranda: { municipios: { sucre:{nombre:"Sucre",parroquias:["Petare","Caucagüita","Fila de Mariches"],ciudades:["Petare","Los Teques"]}}}
+    };
+    document.querySelectorAll(".pestana").forEach(boton => boton.addEventListener("click", () => {
+      document.querySelectorAll(".pestana").forEach(item => item.classList.remove("activa"));
+      boton.classList.add("activa");
+      document.querySelector("#panel-login").classList.toggle("oculto", boton.dataset.tab !== "login");
+      document.querySelector("#panel-registro").classList.toggle("oculto", boton.dataset.tab !== "registro");
+    }));
+
+    const estado = document.querySelector("#estado");
+    const municipio = document.querySelector("#municipio");
+    const parroquia = document.querySelector("#parroquia");
+    const ciudad = document.querySelector("#ciudad");
+    estado.addEventListener("change", () => {
+      municipio.innerHTML = '<option value="">Seleccione municipio</option>';
+      parroquia.innerHTML = '<option value="">Seleccione parroquia</option>';
+      ciudad.innerHTML = '<option value="">Seleccione ciudad</option>';
+      if (!estado.value) { municipio.disabled=true; parroquia.disabled=true; ciudad.disabled=true; return; }
+      Object.entries(territorios[estado.value].municipios).forEach(([valor,dato]) => municipio.add(new Option(dato.nombre,valor)));
+      municipio.disabled=false;
+    });
+    municipio.addEventListener("change", () => {
+      const dato = territorios[estado.value].municipios[municipio.value];
+      parroquia.innerHTML='<option value="">Seleccione parroquia</option>';
+      ciudad.innerHTML='<option value="">Seleccione ciudad</option>';
+      if (!dato) { parroquia.disabled=true; ciudad.disabled=true; return; }
+      dato.parroquias.forEach(nombre => parroquia.add(new Option(nombre,nombre)));
+      dato.ciudades.forEach(nombre => ciudad.add(new Option(nombre,nombre)));
+      parroquia.disabled=false; ciudad.disabled=false;
+    });
+
+    let intentos = 0;
+    document.querySelector("#form-login").addEventListener("submit", evento => {
+      evento.preventDefault();
+      intentos += 1;
+      const alerta = document.querySelector("#alerta-login");
+      alerta.classList.remove("oculto","exito");
+      if (intentos >= 5) {
+        alerta.textContent = "Cuenta bloqueada temporalmente por 15 minutos tras cinco intentos fallidos.";
+        evento.currentTarget.querySelector("button").disabled=true;
+      } else {
+        alerta.textContent = `Credenciales no válidas. Intento ${intentos} de 5.`;
+      }
+    });
+  </script>
+</body>
+</html>
